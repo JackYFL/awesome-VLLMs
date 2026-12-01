@@ -695,6 +695,7 @@ In this repository, we provide a comprehensive summary of the current literature
 
 | Name | Title | Venue | Date | Code | Project |
 | :--- | :---- | :---: | :--: | :--: | :-----: |
+| LensVLM | ![Star](https://img.shields.io/github/stars/apple-aiml-research/ml-lensvlm.svg?style=social&label=Star) <br> [**LensVLM: Selective Context Expansion for Compressed Visual Representation of Text**](https://arxiv.org/pdf/2605.07019) | NeurIPS | 2026-5-7 | [Github](https://github.com/apple-aiml-research/ml-lensvlm) | Project |
 | WiCo    | ![Star](https://img.shields.io/github/stars/JackYFL/WiCo.svg?style=social&label=Star) <br> [**Window Token Concatenation for Efficient Visual Large Language Models**](https://arxiv.org/pdf/2504.04024)   |  CVPRW  | 2025-4-5 |         [Github](https://github.com/JackYFL/WiCo)                             |                       Project                        |
 | DART    | [**Stop Looking for “Important Tokens” in Multimodal Language Models: Duplication Matters More**](https://www.arxiv.org/pdf/2502.11494)   |  ArXiv  | 2025-2-17 |         Github                             |                       Project                        |
 | LLaVA-Mini    | ![Star](https://img.shields.io/github/stars/ictnlp/LLaVA-Mini.svg?style=social&label=Star) <br> [**LLaVA-Mini: Efficient Image and Video Large Multimodal Models with One Vision Token**](https://arxiv.org/pdf/2501.03895)   |  ICLR  | 2025-1-7 |         [Github](https://github.com/ictnlp/LLaVA-Mini)                             |                       Project                        |
