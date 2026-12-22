@@ -3,15 +3,15 @@
 </p>
 
 <p align="center">
-  <a href="https://jackyfl.github.io/awesome-VLLMs/"><img src="https://img.shields.io/badge/Website-Browse%20library-2563EB?logo=githubpages&amp;logoColor=white" alt="Browse the online library"></a>
+  <a href="https://jackyfl.github.io/awesome-VLLMs/"><img src="https://img.shields.io/badge/Website-Explore-2563EB?logo=githubpages&amp;logoColor=white" alt="Browse the online library"></a>
   <a href="https://arxiv.org/abs/2501.02765"><img src="https://img.shields.io/badge/arXiv-2501.02765-B31B1B?logo=arxiv&amp;logoColor=white" alt="Survey on arXiv"></a>
   <a href="#contributors"><img src="https://img.shields.io/badge/PRs-welcome-238636?logo=github&amp;logoColor=white" alt="PRs welcome"></a>
   <a href="#star-history"><img src="https://img.shields.io/github/stars/JackYFL/awesome-VLLMs?style=flat&amp;label=Stars&amp;color=E3A008" alt="GitHub stars"></a>
 </p>
 
 <p align="center">
-  A searchable companion to our <a href="https://arxiv.org/abs/2501.02765">survey</a> of general-purpose and specialized VLLMs.<br>
-  <strong>541 entries</strong> &nbsp; · &nbsp; <strong>32 tasks</strong> &nbsp; · &nbsp; <strong>418 code links</strong>
+  A companion to our <a href="https://arxiv.org/abs/2501.02765">survey</a> of general-purpose and specialized VLLMs.<br>
+  <strong>541 entries</strong> · <strong>32 tasks</strong> · <strong>418&nbsp;code&nbsp;links</strong>
 </p>
 
 <p align="center">
@@ -21,14 +21,14 @@
 </p>
 
 <p align="center">
-  <strong><a href="https://jackyfl.github.io/awesome-VLLMs/">Browse all</a></strong> &nbsp;·&nbsp;
-  <a href="https://jackyfl.github.io/awesome-VLLMs/?type=Dataset&amp;type=Benchmark">Datasets &amp; benchmarks</a> &nbsp;·&nbsp;
+  <strong><a href="https://jackyfl.github.io/awesome-VLLMs/">Library</a></strong> ·
+  <a href="https://jackyfl.github.io/awesome-VLLMs/?type=Dataset&amp;type=Benchmark">Datasets &amp; benchmarks</a> ·
   <a href="#citation">Cite</a>
 </p>
 
 ## News
 
-`2026-12-22` &nbsp; Launched the [interactive library](https://jackyfl.github.io/awesome-VLLMs/) with [89 additions](https://jackyfl.github.io/awesome-VLLMs/?view=added). [Latest batch →](https://jackyfl.github.io/awesome-VLLMs/?view=added&latest=1)<br>
+`2026-12-22` &nbsp; Launched the [interactive library](https://jackyfl.github.io/awesome-VLLMs/) with [89 additions](https://jackyfl.github.io/awesome-VLLMs/?view=added). [Latest batch](https://jackyfl.github.io/awesome-VLLMs/?view=added&latest=1)<br>
 `2026-02-23` &nbsp; Added three papers on VLLM interpretability. Thanks to [Ruoyu](https://github.com/RuoyuChen10)!<br>
 `2025-07-28` &nbsp; Added five papers on autonomous driving, visual generation, and video understanding.
 
