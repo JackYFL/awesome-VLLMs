@@ -1,57 +1,36 @@
-# Awesome Visual Large Language Models (VLLMs)
+<p align="center">
+  <a href="https://jackyfl.github.io/awesome-VLLMs/"><img src="assets/readme-cover.svg" width="100%" alt="Awesome VLLMs — Visual Large Language Models"></a>
+</p>
 
-[![Browse the online library](https://img.shields.io/badge/Website-Browse%20library-2563EB?logo=githubpages&logoColor=white)](https://jackyfl.github.io/awesome-VLLMs/)
-[![Survey on arXiv](https://img.shields.io/badge/arXiv-2501.02765-B31B1B?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2501.02765)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-238636?logo=github&logoColor=white)](#contributors)
-[![GitHub stars](https://img.shields.io/github/stars/JackYFL/awesome-VLLMs?style=flat&label=Stars&color=E3A008)](#star-history)
+<p align="center">
+  <a href="https://jackyfl.github.io/awesome-VLLMs/"><img src="https://img.shields.io/badge/Website-Browse%20library-2563EB?logo=githubpages&amp;logoColor=white" alt="Browse the online library"></a>
+  <a href="https://arxiv.org/abs/2501.02765"><img src="https://img.shields.io/badge/arXiv-2501.02765-B31B1B?logo=arxiv&amp;logoColor=white" alt="Survey on arXiv"></a>
+  <a href="#contributors"><img src="https://img.shields.io/badge/PRs-welcome-238636?logo=github&amp;logoColor=white" alt="PRs welcome"></a>
+  <a href="#star-history"><img src="https://img.shields.io/github/stars/JackYFL/awesome-VLLMs?style=flat&amp;label=Stars&amp;color=E3A008" alt="GitHub stars"></a>
+</p>
 
-[Original paper list](ARCHIVE.md) · [News](#news) · [Citation](#citation) · [Contributors](#contributors) · [Star History](#star-history)
+<p align="center">
+  A searchable companion to our <a href="https://arxiv.org/abs/2501.02765">survey</a> of general-purpose and specialized VLLMs.<br>
+  <strong>541 entries</strong> &nbsp; · &nbsp; <strong>32 tasks</strong> &nbsp; · &nbsp; <strong>418 code links</strong>
+</p>
 
-This collection accompanies our survey of visual large language models for general-purpose and specialized applications. It organizes papers, datasets, and benchmarks around three objectives — **visual understanding**, **visual generation**, and **interaction & tool use**.
+<p align="center">
+  <a href="https://jackyfl.github.io/awesome-VLLMs/?objective=Visual%20understanding"><img width="32%" src="assets/understanding.svg" alt="Visual understanding"></a>
+  <a href="https://jackyfl.github.io/awesome-VLLMs/?objective=Visual%20generation"><img width="32%" src="assets/generation.svg" alt="Visual generation"></a>
+  <a href="https://jackyfl.github.io/awesome-VLLMs/?objective=Interaction%20%26%20tool%20use"><img width="32%" src="assets/interaction.svg" alt="Interaction and tool use"></a>
+</p>
 
-A paper can appear under several tasks. For example, you can find **InternVLA-A1** through embodied perception, video generation, or robotic manipulation. Select **World models** to explore related work across tasks and domains.
-
-**[Browse the library online](https://jackyfl.github.io/awesome-VLLMs/)** or download the repository and open [index.html](index.html) locally. Search, filters, saved papers, and CSV export all work offline.
-
-[![The VLLM library with task filters, search, and links to papers and code](assets/explorer.png)](https://jackyfl.github.io/awesome-VLLMs/)
-
-<details>
-<summary>Survey overview figure</summary>
-
-![Overview of the development of vision-language models](assets/VLM_revolution.png)
-
-</details>
-
-<details>
-<summary>Using the filters and reading the annotations</summary>
-
-- **Taxonomy** groups tasks by objective. Choose a task or topic to start browsing.
-- **New additions** shows works added since the original directory. **Latest update only** selects the most recent batch, which can include older papers. Open a title to see why it was included.
-- **Multi-objective** shows works that cover at least two objectives. To find a particular combination, select the objectives and check **Match all selected objectives**.
-- **Most stars** sorts by the GitHub star count of each linked repository. Entries sharing a repository have the same count. Open an entry to see the snapshot date. A blank count means the repository or its star count is unavailable.
-- **Saved** keeps a reading list in this browser. **Export CSV** downloads all matching entries, including those on later pages.
-
-The survey covers work available by July 31, 2025. The library also tracks subsequent work. Its [original directory](ARCHIVE.md) contained 468 rows representing 452 distinct entries. Objective counts overlap, and some general surveys fall outside all three objectives.
-
-| Dimension | What it describes |
-| --- | --- |
-| Composition | Whether visual tokens enter the language model directly or a modular system coordinates separate models |
-| Input and output | Representations consumed and produced in the selected task |
-| Domain | The intended setting, such as medicine, driving or user interfaces |
-| Workflow role | Perception, prediction, planning, execution or generation |
-| Interaction protocol | Fixed input, an open-loop sequence or decisions informed by outcomes |
-| Evidence regime | Offline evaluation, simulation, physical trials or external validation |
-| Entry type | Model, system or benchmark, plus surveys, studies, datasets and resources for the broader directory |
-
-Dates use the first arXiv submission when available. A venue can reflect a later publication. Original rows remain accessible from the detail view. Legacy tags draw on directory headings, paper metadata and selected survey examples. Missing labels are unannotated. Protocol, composition and evidence coverage is partial. Source links from the old directory have only been partially checked.
-
-</details>
+<p align="center">
+  <strong><a href="https://jackyfl.github.io/awesome-VLLMs/">Browse all</a></strong> &nbsp;·&nbsp;
+  <a href="https://jackyfl.github.io/awesome-VLLMs/?type=Dataset&amp;type=Benchmark">Datasets &amp; benchmarks</a> &nbsp;·&nbsp;
+  <a href="#citation">Cite</a>
+</p>
 
 ## News
 
-- **2026-12-22** · Introduced a searchable web library with multi-label filters. We added 89 works to the original collection, bringing it to **541 entries**. The latest 57 cover topics including vision-language-action models, reasoning, and interactive evaluation.
-- **2026-02-23** · Added three papers on explaining VLLM predictions. Thanks to [Ruoyu](https://github.com/RuoyuChen10)!
-- **2025-07-28** · Added five papers on autonomous driving, visual generation, and video understanding.
+`2026-12-22` &nbsp; Launched the [interactive library](https://jackyfl.github.io/awesome-VLLMs/) with [89 additions](https://jackyfl.github.io/awesome-VLLMs/?view=added). [Latest batch →](https://jackyfl.github.io/awesome-VLLMs/?view=added&latest=1)<br>
+`2026-02-23` &nbsp; Added three papers on VLLM interpretability. Thanks to [Ruoyu](https://github.com/RuoyuChen10)!<br>
+`2025-07-28` &nbsp; Added five papers on autonomous driving, visual generation, and video understanding.
 
 <details>
 <summary>Earlier updates (2024–2025)</summary>
@@ -79,9 +58,58 @@ Dates use the first arXiv submission when available. A venue can reflect a later
 
 </details>
 
+## Explore the library
+
+Follow [world models](https://jackyfl.github.io/awesome-VLLMs/?topic=World%20models) across tasks or find [papers spanning multiple objectives](https://jackyfl.github.io/awesome-VLLMs/?view=multi). For example, [InternVLA-A1](https://jackyfl.github.io/awesome-VLLMs/?paper=2601.02456) connects visual understanding, video generation, and robotic manipulation.
+
+<details>
+<summary>Preview the website and use it offline</summary>
+
+[![Search and filter papers in the VLLM library](assets/explorer.png)](https://jackyfl.github.io/awesome-VLLMs/)
+
+Download or clone the repository and open [index.html](index.html) in your browser. Search, filters, saved papers, and CSV export all work offline. The [original reading list](ARCHIVE.md) is also available in Markdown.
+
+</details>
+
+<details>
+<summary>Search filters, annotation guide, and coverage</summary>
+
+- **Taxonomy** groups tasks by objective. Choose a task or topic to start browsing.
+- **New additions** shows works added since the original directory. **Latest update only** selects the most recent batch, which can include older papers. Open a title to see why it was included. The second batch includes 57 works on topics such as vision-language-action models, reasoning, and interactive evaluation.
+- **Multi-objective** shows works that cover at least two objectives. To find a particular combination, select the objectives and check **Match all selected objectives**.
+- **Most stars** sorts by the GitHub star count of each linked repository. Entries sharing a repository have the same count. Open an entry to see the snapshot date. A blank count means the repository or its star count is unavailable.
+- **Saved** keeps a reading list in this browser. **Export CSV** downloads all matching entries, including those on later pages.
+
+The survey covers work available by July 31, 2025. The library also tracks subsequent work. Its [original directory](ARCHIVE.md) contained 468 rows representing 452 distinct entries. Objective counts overlap, and some general surveys fall outside all three objectives.
+
+| Dimension | What it describes |
+| --- | --- |
+| Composition | Whether visual tokens enter the language model directly or a modular system coordinates separate models |
+| Input and output | Representations consumed and produced in the selected task |
+| Domain | The intended setting, such as medicine, driving or user interfaces |
+| Workflow role | Perception, prediction, planning, execution or generation |
+| Interaction protocol | Fixed input, an open-loop sequence or decisions informed by outcomes |
+| Evidence regime | Offline evaluation, simulation, physical trials or external validation |
+| Entry type | Model, system or benchmark, plus surveys, studies, datasets and resources for the broader directory |
+
+Dates use the first arXiv submission when available. A venue can reflect a later publication. Original rows remain accessible from the detail view. Legacy tags draw on directory headings, paper metadata and selected survey examples. Missing labels are unannotated. Protocol, composition and evidence coverage is partial. Source links from the old directory have only been partially checked.
+
+</details>
+
+<details>
+<summary>Survey overview figure</summary>
+
+![Overview of the development of vision-language models](assets/VLM_revolution.png)
+
+</details>
+
 ## Citation
 
-If you use the survey in your research, please cite the paper.
+**[Visual Large Language Models for Generalized and Specialized Applications](https://arxiv.org/abs/2501.02765)**<br>
+Yifan Li et al. · 2025 · [PDF](https://arxiv.org/pdf/2501.02765)
+
+<details>
+<summary>BibTeX</summary>
 
 ```bibtex
 @article{li2025visual,
@@ -92,13 +120,17 @@ If you use the survey in your research, please cite the paper.
 }
 ```
 
+</details>
+
 ## Contributors
 
-Thank you to everyone who has contributed papers, corrected links, and improved the annotations. To suggest a paper or fix an entry, [open a pull request](https://github.com/JackYFL/awesome-VLLMs/compare). You can also [browse pending contributions](https://github.com/JackYFL/awesome-VLLMs/pulls).
+Thanks to everyone who has added papers, corrected links, and improved the annotations.
 
 <a href="https://github.com/JackYFL/awesome-VLLMs/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=JackYFL/awesome-VLLMs&amp;max=500&amp;columns=24" alt="Contributors to Awesome VLLMs">
 </a>
+
+[Submit a paper or correction](https://github.com/JackYFL/awesome-VLLMs/compare) &nbsp;·&nbsp; [View open pull requests](https://github.com/JackYFL/awesome-VLLMs/pulls)
 
 <details>
 <summary>How to add papers and maintain the library</summary>

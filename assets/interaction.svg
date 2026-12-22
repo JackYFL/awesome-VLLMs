@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="84" viewBox="0 0 320 84" role="img" aria-label="Interaction and tool use">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      rect {fill:#0C302E;stroke:#1E5048}
+      g {stroke:#84E1CD}
+      text {fill:#84E1CD}
+    }
+    @media (max-width: 180px) {
+      g {display:none}
+      text {font-size:36px;text-anchor:middle;transform:translate(82px, 3px)}
+    }
+  </style>
+  <rect x="1" y="1" width="318" height="82" rx="16" fill="#E4F7F1" stroke="#C0EBDD" stroke-width="2"/>
+  <g fill="none" stroke="#0B846F" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.3">
+    <path d="M35 35 62 45 50 50 45 62ZM25 25 30 30M40 22V28M22 40H28M52 28 48 32M28 52 32 48"/>
+    <path d="M277 50 293 34M278 34H293V49" stroke-width="2.6"/>
+  </g>
+  <text x="78" y="51" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="bold" letter-spacing="-.7" fill="#086250">Interaction</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="84" viewBox="0 0 320 84" role="img" aria-label="Visual understanding">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      rect {fill:#112849;stroke:#264573}
+      g {stroke:#A9CCFF}
+      text {fill:#A9CCFF}
+    }
+    @media (max-width: 180px) {
+      g {display:none}
+      text {font-size:36px;text-anchor:middle;transform:translate(82px, 3px)}
+    }
+  </style>
+  <rect x="1" y="1" width="318" height="82" rx="16" fill="#EBF3FF" stroke="#CDDEFC" stroke-width="2"/>
+  <g fill="none" stroke="#265EC9" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.3">
+    <path d="M22 42Q29 28 42 28T62 42Q55 56 42 56T22 42Z"/>
+    <circle cx="42" cy="42" r="6.7"/>
+    <path d="M277 50 293 34M278 34H293V49" stroke-width="2.6"/>
+  </g>
+  <text x="78" y="51" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="bold" letter-spacing="-.7" fill="#163F93">Understanding</text>
+</svg>

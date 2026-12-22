@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="84" viewBox="0 0 320 84" role="img" aria-label="Visual generation">
+  <style>
+    @media (prefers-color-scheme: dark) {
+      rect {fill:#38261E;stroke:#62412C}
+      g {stroke:#FFBF85}
+      text {fill:#FFBF85}
+    }
+    @media (max-width: 180px) {
+      g {display:none}
+      text {font-size:36px;text-anchor:middle;transform:translate(82px, 3px)}
+    }
+  </style>
+  <rect x="1" y="1" width="318" height="82" rx="16" fill="#FFF3E8" stroke="#F8DFCA" stroke-width="2"/>
+  <g fill="none" stroke="#BC5B17" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.3">
+    <path d="M40 26Q42 42 56 44Q42 46 40 62Q38 46 24 44Q38 42 40 26ZM57 22V34M51 28H63"/>
+    <path d="M277 50 293 34M278 34H293V49" stroke-width="2.6"/>
+  </g>
+  <text x="78" y="51" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="bold" letter-spacing="-.7" fill="#984413">Generation</text>
+</svg>
