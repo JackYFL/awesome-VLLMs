@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 332" width="1200" height="332" role="img" aria-labelledby="title description">
+  <title id="title">Awesome VLLMs · Visual Large Language Models</title>
+  <desc id="description">A mountain landscape floats above a grid of visual tokens and lines of text.</desc>
+  <defs>
+    <linearGradient id="sky" x2="1" y2=".4">
+      <stop stop-color="#0A1631"/><stop offset=".58" stop-color="#112852"/><stop offset="1" stop-color="#1E306C"/>
+    </linearGradient>
+    <radialGradient id="aurora">
+      <stop stop-color="#3275EE" stop-opacity=".85"/><stop offset="1" stop-color="#3652C1" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="wave">
+      <stop stop-color="#55B7FF" stop-opacity="0"/><stop offset=".2" stop-color="#55B7FF" stop-opacity=".12"/><stop offset=".55" stop-color="#38C8EC"/><stop offset="1" stop-color="#AAA8FF"/>
+    </linearGradient>
+    <linearGradient id="photo" x2=".2" y2="1">
+      <stop stop-color="#5267E1"/><stop offset=".48" stop-color="#A0CAFF"/><stop offset=".78" stop-color="#FFD5BA"/><stop offset="1" stop-color="#FFAD99"/>
+    </linearGradient>
+    <linearGradient id="glass" x2="1" y2=".8">
+      <stop stop-color="#1C468B"/><stop offset=".58" stop-color="#245BD0"/><stop offset="1" stop-color="#6C65EB"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#529EFF"/><stop offset=".32" stop-color="#C7EDFF"/><stop offset=".35" stop-color="#476AD4"/><stop offset="1" stop-color="#5050A7"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".9" y2="1">
+      <stop stop-color="white"/><stop offset=".5" stop-color="#71DFFF"/><stop offset="1" stop-color="#A696FF"/>
+    </linearGradient>
+    <clipPath id="frame"><rect width="1200" height="332" rx="24"/></clipPath>
+    <rect id="sheet" width="318" height="178" rx="17"/>
+    <clipPath id="image"><use xlink:href="#sheet"/></clipPath>
+    <pattern id="stars" width="140" height="102" patternUnits="userSpaceOnUse" fill="#BBEBFF">
+      <circle cx="18" cy="10" r="1.5"/><circle cx="72" cy="70" r=".85"/><circle cx="94" cy="34" r="1"/>
+      <circle cx="36" cy="94" r=".8"/><circle cx="134" cy="78" r=".7"/>
+    </pattern>
+    <path id="flare" d="M0-10Q1-1 9 0Q1 1 0 10Q-1 1-9 0Q-1-1 0-10" fill="#D1FAFF"/>
+    <g id="ridgeline" fill="none" stroke="url(#wave)" stroke-width="1.1">
+      <path d="M0 0C155 0 251-215 433-160S638 68 900-174"/>
+      <path d="M0 3C155 3 251-207 433-157S638 64 900-167"/>
+      <path d="M0 6C155 6 251-199 433-154S638 60 900-160"/>
+      <path d="M0 9C155 9 251-191 433-151S638 56 900-153"/>
+    </g>
+    <pattern id="tokens" patternUnits="userSpaceOnUse" width="32" height="32" x="15" y="10">
+      <rect x="1" y="1" width="27" height="27" rx="5" fill="#8EDBFF" fill-opacity=".34" stroke="#CDF6FF" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+
+  <g clip-path="url(#frame)">
+    <path fill="url(#sky)" d="M0 0H1200V332H0z"/>
+    <ellipse cx="922" cy="174" rx="424" ry="320" fill="url(#aurora)"/>
+    <path fill="url(#stars)" opacity=".56" d="M485 0H1200V332H580L674 199Z"/>
+    <g opacity=".42" transform="translate(370 268)">
+      <use xlink:href="#ridgeline"/><use xlink:href="#ridgeline" y="16"/><use xlink:href="#ridgeline" y="32"/>
+      <use xlink:href="#ridgeline" y="48"/><use xlink:href="#ridgeline" y="64"/><use xlink:href="#ridgeline" y="80"/>
+      <use xlink:href="#ridgeline" y="96"/><use xlink:href="#ridgeline" y="112"/>
+    </g>
+    <g stroke="#9FDCFF" fill="none">
+      <ellipse cx="925" cy="172" rx="313" ry="103" transform="rotate(-16 925 172)" opacity=".38" stroke-dasharray="3 6"/>
+      <ellipse cx="925" cy="172" rx="325" ry="124" transform="rotate(-16 925 172)" opacity=".15"/>
+    </g>
+    <use xlink:href="#flare" x="683" y="77"/><use xlink:href="#flare" x="1122" y="47"/>
+    <use xlink:href="#flare" x="748" y="274"/><use xlink:href="#flare" x="1167" y="220"/>
+    <g fill="#83EBFF">
+      <circle cx="718" cy="232" r="3"/><circle cx="1144" cy="155" r="4"/><circle cx="1070" cy="277" r="2.7"/>
+    </g>
+
+    <!-- Project mark and title -->
+    <g transform="translate(62 42) scale(.94)">
+      <path d="M2 24 20 34 38 24V30L20 40 2 30Z" fill="#5289FF"/>
+      <path d="M2 15 20 25 38 15V21L20 31 2 21Z" fill="#76BCFF"/>
+      <path d="M2 11 20 1 38 11 20 21Z" fill="#A6E7FF"/>
+      <path d="M20 1 38 11 20 21 20 14 25.5 11 20 8Z" fill="#538EFC"/>
+    </g>
+    <text x="113" y="70" fill="#DEEBFF" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="bold" letter-spacing="-.7">Awesome VLLMs</text>
+    <g fill="#FAFCFF" font-family="Georgia, 'Times New Roman', serif" font-size="80" letter-spacing="-3">
+      <text x="57" y="171"><tspan fill="#92D8FF" font-style="italic" word-spacing="3">Visual</tspan>&#160;Large</text>
+      <text x="58" y="258">Language Models</text>
+    </g>
+
+    <!-- Language, visual tokens, and the input image share the same projection. -->
+    <g transform="translate(706 210)">
+      <g transform="matrix(.9 -.255 .62 .55 0 8)"><use xlink:href="#sheet" fill="#122758" stroke="#587EF6" stroke-width="2"/></g>
+      <g transform="matrix(.9 -.255 .62 .55 0 0)">
+        <use xlink:href="#sheet" fill="#142E66" stroke="url(#rim)" stroke-width="2.2"/>
+        <g fill="none" stroke-linecap="round" stroke-width="6">
+          <path stroke="#97BFFF" d="M27 82H145M27 105H84M161 82H288M179 105H265M77 128H182M28 151H74M88 151H149M235 151H265"/>
+          <path stroke="#69EDEB" d="M98 105H165M27 128H63M194 128H292M164 151H222"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(706 160)">
+      <g transform="matrix(.9 -.255 .62 .55 0 6)"><use xlink:href="#sheet" fill="#3156BD" stroke="#9EBDFF" stroke-width="1.5"/></g>
+      <g transform="matrix(.9 -.255 .62 .55 0 0)">
+        <use xlink:href="#sheet" fill="url(#glass)" stroke="url(#rim)" stroke-width="2.4"/>
+        <rect x="15" y="10" width="288" height="158" fill="url(#tokens)"/>
+        <g fill="#81F4EF">
+          <rect x="48" y="107" width="27" height="27" rx="5"/><rect x="112" y="139" width="27" height="27" rx="5"/>
+          <rect x="240" y="107" width="27" height="27" rx="5" fill="#C8ACFF"/>
+          <rect x="272" y="139" width="27" height="27" rx="5"/>
+        </g>
+      </g>
+    </g>
+    <g transform="translate(706 110)">
+      <g transform="matrix(.9 -.255 .62 .55 0 7)"><use xlink:href="#sheet" fill="url(#edge)"/></g>
+      <g transform="matrix(.9 -.255 .62 .55 0 0)">
+        <g clip-path="url(#image)">
+          <use xlink:href="#sheet" fill="url(#photo)"/>
+          <circle cx="221" cy="73" r="40" fill="#FFE9BD" opacity=".35"/>
+          <circle cx="221" cy="73" r="30" fill="#FFF2CF"/>
+          <path fill="#FFF" opacity=".7" d="M10 60H138L95 55H46L36 57ZM166 38H269L253 35H215ZM223 82H316L297 78H248Z"/>
+          <path fill="#7874D1" d="M0 95 46 60 99 105 148 84 192 107 232 89 257 98 314 58 331 84V180H0Z"/>
+          <path fill="#3459A9" d="M0 151 50 92 83 84 131 32 174 91 197 104 223 133 255 111 284 102 318 69V180H0Z"/>
+          <path fill="#DDF7FF" d="M72 96 131 32 174 91 143 69 153 90 131 73 113 88 124 61 97 86 97 78Z"/>
+          <path fill="#5389D8" d="M131 73 155 112 202 142 220 130 175 92 143 69 153 90Z"/>
+          <path fill="#143B82" d="M0 102 47 112 74 104 102 121 142 132 163 142 237 132 288 99 318 92V180H0Z"/>
+          <path fill="#64DCE9" d="M106 142H270L194 153 261 163 288 178H49L116 162 193 154Z"/>
+          <path fill="#112A62" d="M0 122 34 136 73 143 163 152 57 168 17 180H0ZM318 114 279 134 236 149 204 154 318 169Z"/>
+          <path fill="none" stroke="#D2FFFF" stroke-width="2" d="M151 146H224M138 166H182M172 161H205M87 173H170"/>
+        </g>
+        <use xlink:href="#sheet" fill="none" stroke="#D4F5FF" stroke-width="3"/>
+      </g>
+    </g>
+  </g>
+</svg>
