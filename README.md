@@ -1,14 +1,19 @@
 # Awesome Visual Large Language Models (VLLMs)
 
-[Survey paper](https://arxiv.org/abs/2501.02765) · [Original paper list](ARCHIVE.md) · [News](#news) · [Citation](#citation) · [Contributors](#contributors) · [Star History](#star-history)
+[![Browse the online library](https://img.shields.io/badge/Website-Browse%20library-2563EB?logo=githubpages&logoColor=white)](https://jackyfl.github.io/awesome-VLLMs/)
+[![Survey on arXiv](https://img.shields.io/badge/arXiv-2501.02765-B31B1B?logo=arxiv&logoColor=white)](https://arxiv.org/abs/2501.02765)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-238636?logo=github&logoColor=white)](#contributors)
+[![GitHub stars](https://img.shields.io/github/stars/JackYFL/awesome-VLLMs?style=flat&label=Stars&color=E3A008)](#star-history)
+
+[Original paper list](ARCHIVE.md) · [News](#news) · [Citation](#citation) · [Contributors](#contributors) · [Star History](#star-history)
 
 This collection accompanies our survey of visual large language models for general-purpose and specialized applications. It organizes papers, datasets, and benchmarks around three objectives — **visual understanding**, **visual generation**, and **interaction & tool use**.
 
 A paper can appear under several tasks. For example, you can find **InternVLA-A1** through embodied perception, video generation, or robotic manipulation. Select **World models** to explore related work across tasks and domains.
 
-**Browse the library locally.** Download or clone this repository, then open [index.html](index.html) in your browser. You can search, filter, save papers, and export results as CSV offline. No installation is required.
+**[Browse the library online](https://jackyfl.github.io/awesome-VLLMs/)** or download the repository and open [index.html](index.html) locally. Search, filters, saved papers, and CSV export all work offline.
 
-![The VLLM library with task filters, search, and links to papers and code](assets/explorer.png)
+[![The VLLM library with task filters, search, and links to papers and code](assets/explorer.png)](https://jackyfl.github.io/awesome-VLLMs/)
 
 <details>
 <summary>Survey overview figure</summary>
@@ -89,7 +94,7 @@ If you use the survey in your research, please cite the paper.
 
 ## Contributors
 
-Thank you to everyone who has contributed papers, corrected links, and improved the annotations. We welcome pull requests for missing work and corrections to existing entries.
+Thank you to everyone who has contributed papers, corrected links, and improved the annotations. To suggest a paper or fix an entry, [open a pull request](https://github.com/JackYFL/awesome-VLLMs/compare). You can also [browse pending contributions](https://github.com/JackYFL/awesome-VLLMs/pulls).
 
 <a href="https://github.com/JackYFL/awesome-VLLMs/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=JackYFL/awesome-VLLMs&amp;max=500&amp;columns=24" alt="Contributors to Awesome VLLMs">
