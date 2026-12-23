@@ -1,0 +1,80 @@
+name: Propose daily VLLM papers
+
+on:
+  schedule:
+    - cron: '37 23 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/paper-candidates.yml]
+  pull_request:
+    paths:
+      - .github/workflows/paper-candidates.yml
+      - scripts/paper_candidates.py
+      - scripts/test_paper_candidates.py
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  preview:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s scripts
+      - name: Preview live candidates without opening a PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/paper_candidates.py propose --report "$RUNNER_TEMP/review.md"
+          python3 scripts/paper_candidates.py build
+          python3 scripts/check_catalog.py
+
+  propose:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'JackYFL/awesome-VLLMs'
+    concurrency: paper-candidates
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: main
+      - id: scan
+        name: Screen recent digests and verify arXiv metadata
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/paper_candidates.py propose --report "$RUNNER_TEMP/review.md" | tee "$RUNNER_TEMP/scan.log"
+          cat "$RUNNER_TEMP/scan.log" >> "$GITHUB_STEP_SUMMARY"
+        shell: bash
+      - name: Validate the proposed library and open a review PR
+        if: steps.scan.outputs.stem != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STEM: ${{ steps.scan.outputs.stem }}
+          COUNT: ${{ steps.scan.outputs.count }}
+        run: |
+          python3 scripts/paper_candidates.py build
+          python3 scripts/check_catalog.py
+          branch="papers/$STEM"
+          file="data/reviewed/$STEM.json"
+          git switch -c "$branch"
+          git add -- "$file"
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Propose $COUNT VLLM papers for review" -- "$file"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            git fetch origin "$branch"
+            git diff --exit-code FETCH_HEAD HEAD -- "$file"
+          else
+            git push origin "HEAD:refs/heads/$branch"
+          fi
+          gh pr create --base main --head "$branch" --title "Review $COUNT VLLM papers · ${STEM:0:10}" \
+            --body-file "$RUNNER_TEMP/review.md" >> "$GITHUB_STEP_SUMMARY"
