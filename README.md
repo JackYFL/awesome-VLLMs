@@ -75,7 +75,7 @@ Download or clone the repository and open [index.html](index.html) in your brows
 <summary>Search filters, annotation guide, and coverage</summary>
 
 - **Taxonomy** groups tasks by objective. Choose a task or topic to start browsing.
-- **New additions** shows works added since the original directory. **Latest update only** selects the most recent batch, which can include older papers. Open a title to see why it was included. The second batch includes 57 works on topics such as vision-language-action models, reasoning, and interactive evaluation.
+- **New additions** shows works added since the original directory. **Latest update only** selects the most recent batch, which can include older papers. Open a title for its source and any reading notes. The second batch includes 57 works on topics such as vision-language-action models, reasoning, and interactive evaluation.
 - **Multi-objective** shows works that cover at least two objectives. To find a particular combination, select the objectives and check **Match all selected objectives**.
 - **Most stars** sorts by the GitHub star count of each linked repository. Entries sharing a repository have the same count. Open an entry to see the snapshot date. A blank count means the repository or its star count is unavailable.
 - **Saved** keeps a reading list in this browser. **Export CSV** downloads all matching entries, including those on later pages.
@@ -133,11 +133,23 @@ Thanks to everyone who has added papers, corrected links, and improved the annot
 [Submit a paper or correction](https://github.com/JackYFL/awesome-VLLMs/compare) &nbsp;·&nbsp; [View open pull requests](https://github.com/JackYFL/awesome-VLLMs/pulls)
 
 <details>
+<summary>Daily paper selection and human review</summary>
+
+[Propose daily VLLM papers](https://github.com/JackYFL/awesome-VLLMs/actions/workflows/paper-candidates.yml) checks the last seven UTC days of [Daily ArXiv digests](https://github.com/JackYFL/gpt_paper_assistant/tree/main/out) at **23:37 UTC**. It reads each version of `out/output.json` by commit, so a missed day can be recovered after the next digest replaces it.
+
+- A candidate needs visual-language evidence in the title or abstract, novelty of at least 6/10, and relevance of at least 7/10. An explicit title match lowers the relevance threshold to 6/10. These scores come from the upstream digest. The screening rules suggest labels and do not call a separate language model.
+- Each run checks up to six top candidates against arXiv and opens one [review PR](https://github.com/JackYFL/awesome-VLLMs/pulls) if any qualify. The scan skips existing entries, duplicate titles and IDs already proposed in recent batches. A missing or mismatched arXiv record is deferred.
+- Reviewers can edit the PR's JSON array in `data/reviewed/`, adjust tags, add a note or code link, or remove a paper. Close the PR to decline all candidates. **Only merged batches are published.**
+- [Build reviewed VLLM papers](https://github.com/JackYFL/awesome-VLLMs/actions/workflows/reviewed-papers.yml) rebuilds `data/daily.js` and the README totals from merged batches, then checks the live Pages file. For a local preview, run `python3 scripts/paper_candidates.py build` and `python3 scripts/check_catalog.py`. Edit the source JSON if a correction is needed.
+
+</details>
+
+<details>
 <summary>How to add papers and maintain the library</summary>
 
 - Edit [data/catalog.js](data/catalog.js) for migrated records. The `rows` array points to line numbers in the unchanged archive.
 - Add records in [data/additions.js](data/additions.js) using the same JSON object format as neighboring entries. Keep the `window.ADDITIONS =` wrapper. Use an arXiv ID or a short stable lowercase ID, an HTTPS paper URL and a brief `note`. Leave unknown optional fields out. Use existing labels where possible.
-- For an existing paper, add tags to its entry. Keep alternate names in `aliases`. Search, filter counts and collection counts derive from the two data files.
+- For an existing paper, add tags to its entry. Keep alternate names in `aliases`. Search and filter counts include the original catalog, manual additions, and reviewed daily papers.
 - Give all papers in a new selection the same integer `batch`, one higher than the previous selection. Omitted values count as batch 1. The latest update filter selects the highest batch number, independent of publication date.
 - Run `python3 scripts/check_catalog.py` to check IDs, titles, links, dates, tags and archive coverage offline. This checks URL syntax and does not contact remote sites.
 - [Refresh GitHub stars](https://github.com/JackYFL/awesome-VLLMs/actions/workflows/refresh-stars.yml) runs daily at **09:17 UTC**. Maintainers can also select **Run workflow** on `main`. The job updates [the star cache](data/stars.js), keeps the previous count and date for unavailable repositories, and verifies the published file on GitHub Pages. If every request fails, the job stops without changing the cache.

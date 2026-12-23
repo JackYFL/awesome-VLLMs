@@ -43,7 +43,8 @@ function githubKey(url) {
   return match?.[1].toLowerCase().replace(/\.git$/, '');
 }
 const starSnapshot = window.STARS || {};
-const records = [...window.CATALOG,...window.ADDITIONS].map(d => {
+const additions = [...window.ADDITIONS, ...(window.DAILY || [])];
+const records = [...window.CATALOG,...additions].map(d => {
   const item = {...d, year:[d.date.slice(0,4)],resource:[d.code&&'Code available',d.project&&'Project page'].filter(Boolean)};
   item.repoLink = [d.code, d.url, d.project].find(url => githubKey(url));
   const stat = starSnapshot[githubKey(item.repoLink)];
@@ -109,7 +110,7 @@ function sourceLinks(d) {
   }).join('');
 }
 const selected=(k,v)=>!!filters[k]?.includes(v);
-const latestBatch=Math.max(1,...window.ADDITIONS.map(d=>d.batch||1));
+const latestBatch=Math.max(1,...additions.map(d=>d.batch||1));
 const latest=$('#latest');
 function inCollection(d,v){
   if(v==='saved')return saved.has(d.id);
@@ -278,7 +279,9 @@ function openDialog(title,html){
 function openPaper(d){
   currentPaper=d.id; saveState();
   const rows=keys.filter(k=>!['resource','year'].includes(k)&&d[k]?.length).map(k=>`<dt>${labels[k]}</dt><dd>${d[k].map(v=>filterButton(k,v)).join('')}</dd>`).join('');
-  const provenance=d.rows?'Original directory · '+d.rows.map(n=>`<a href="https://github.com/JackYFL/awesome-VLLMs/blob/2836f30f9d6959cf84eea166f27ff6ee880f8dee/README.md#L${n}" target="_blank" rel="noopener">row ${n}</a>`).join(', '):'New addition · Selected for this edition';
+  const provenance=d.digest
+    ? `Reviewed addition · <a href="https://github.com/JackYFL/gpt_paper_assistant/blob/${esc(d.digest)}/out/output.json" target="_blank" rel="noopener">Source digest</a>`
+    : d.rows?'Original directory · '+d.rows.map(n=>`<a href="https://github.com/JackYFL/awesome-VLLMs/blob/2836f30f9d6959cf84eea166f27ff6ee880f8dee/README.md#L${n}" target="_blank" rel="noopener">row ${n}</a>`).join(', '):'New addition · Selected for this edition';
   const authors=d.authors?.map(esc)||[];
   openDialog(d.title,`<div class="byline">${esc(d.name||'')} ${d.name?'· ':''}${esc(d.venue)} · ${fmtDate(d.date)}</div>
     ${authors.length?'<div class="authors">'+authors.slice(0,8).join(', ')+(authors.length>8?'<details><summary>Show '+(authors.length-8)+' more authors</summary>'+authors.slice(8).join(', ')+'</details>':'')+'</div>':''}
@@ -306,10 +309,10 @@ function taxonomy(){
   openDialog('Research taxonomy',body+'<p class="fine">The survey also describes composition, inputs and outputs, domain, workflow role, interaction protocol, evidence regime and entry type. Explore these dimensions in Filters.</p>');
 }
 function about(){
-  openDialog('About this collection',`<p>This library accompanies the <a href="https://arxiv.org/abs/2501.02765" target="_blank" rel="noopener">Visual Large Language Models for General-Purpose and Specialized Applications</a>. It combines ${CATALOG.length} entries from the original directory with ${ADDITIONS.length} selected additions.</p>
+  openDialog('About this collection',`<p>This library accompanies the <a href="https://arxiv.org/abs/2501.02765" target="_blank" rel="noopener">Visual Large Language Models for General-Purpose and Specialized Applications</a>. It combines ${CATALOG.length} entries from the original directory with ${additions.length} selected additions.</p>
     <h3>How to read the labels</h3><p>Each entry appears once. A single system can understand a scene, predict future frames and act. Tag counts overlap. Different filters must all match. Within a filter, any selected value matches by default. Select two or more objectives to enable the option to require all of them.</p>
     <p>Labels describe selected settings. Imported tags include mappings from the old sections. Missing labels mean the setting has not been annotated. Studies, surveys, datasets and resources are additional library types.</p>
-    <h3>Dates and sources</h3><p>Dates refer to the first arXiv submission when available. The venue can be a later publication. For other entries we use available publication or directory dates. The new additions include both recent work and earlier reference points.</p>
+    <h3>Dates and sources</h3><p>Dates refer to the first arXiv submission when available. The venue can be a later publication. For other entries we use available publication or directory dates. New additions include both recent work and earlier reference points. Daily ArXiv candidates enter this library after review. Their details link to the original digest.</p>
     <h3>GitHub stars</h3><p>Star counts belong to the entire linked repository, including shared codebases. Open an entry for its snapshot date. The “Most stars” sort places entries with unavailable counts last.</p>
     <h3>Your reading list</h3><p>Saved entries stay in this browser. Export a filtered collection to keep a separate CSV file.</p>`);
 }
@@ -320,7 +323,7 @@ function exportCsv(){
     if(/^[\s]*[=+@-]/.test(s))s="'"+s;
     return '"'+s.replaceAll('"','""')+'"';
   }
-  const lines=[headers.join(','),...shown.map(d=>headers.map(k=>cell(k==='collection'?(d.rows?'Original directory':'New additions'):d[k])).join(','))];
+  const lines=[headers.join(','),...shown.map(d=>headers.map(k=>cell(k==='collection'?(d.rows?'Original directory':d.digest?'Reviewed digest':'New additions'):d[k])).join(','))];
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob(['\uFEFF',lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));
   a.download=`awesome-vllms-${view}-${shown.length}.csv`;

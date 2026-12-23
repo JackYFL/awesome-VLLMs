@@ -25,7 +25,7 @@ class RefreshTests(unittest.TestCase):
         root = Path(tmp.name)
         (root / "data").mkdir()
         for key, value in (("catalog", '[{"code":"https://github.com/Example/Paper.git"}]'),
-                           ("additions", "[]")):
+                           ("additions", "[]"), ("daily", "[]")):
             (root / "data" / (key + ".js")).write_text(f"window.{key.upper()} = {value};")
         self.output = root / "data" / "stars.js"
         self.old = {"stars": 37, "date": "2025-01-01", "repo": "Example/Paper"}

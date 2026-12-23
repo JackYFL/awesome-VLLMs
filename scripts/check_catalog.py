@@ -1,4 +1,4 @@
-"""Offline structural checks for the two editable catalog files."""
+"""Offline structural checks for curated records and reviewed daily additions."""
 from collections import Counter
 from datetime import date
 import json
@@ -34,7 +34,12 @@ def main():
         assert re.fullmatch(r"[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+", snapshot["repo"]), key
         assert type(snapshot["stars"]) is int and snapshot["stars"] >= 0, key
         date.fromisoformat(snapshot["date"])
-    records = old + new
+    daily = load("daily")
+    for d in daily:
+        assert re.fullmatch(r"[a-f0-9]{40}", d["digest"])
+        assert not d.get("rows") and d.get("task") and d.get("objective")
+        assert type(d.get("batch")) is int and d["batch"] >= 1
+    records = old + new + daily
     for key in ["id", "url", "title"]:
         counts = Counter(d[key].casefold().rstrip("/") for d in records)
         assert all(c == 1 for c in counts.values()), (key, counts.most_common(1))
@@ -60,7 +65,7 @@ def main():
         if re.fullmatch(r"\d{4}\.\d{4,5}", key):
             assert d["url"] == "https://arxiv.org/abs/" + key, key
     print(f"{len(original)} archive rows accounted for in {len(old)} entries. "
-          f"{len(new)} additions. {len(records)} total.")
+          f"{len(new)} manual and {len(daily)} reviewed additions. {len(records)} total.")
     print(f"{sum(len(d.get('objective', [])) > 1 for d in records)} multi-objective entries. "
           f"{len({t for d in records for t in d.get('task', [])})} task labels.")
     print("Offline checks passed.")

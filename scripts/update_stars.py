@@ -58,7 +58,7 @@ def write_cache(cache):
 
 
 def main(force=False):
-    keys = {repository(d) for d in load("catalog") + load("additions")} - {None}
+    keys = {repository(d) for d in load("catalog") + load("additions") + load("daily")} - {None}
     keys.add("jackyfl/awesome-vllms")
     cache = load("stars") if OUTPUT.exists() else {}
     cache = {k: v for k, v in cache.items() if k in keys}

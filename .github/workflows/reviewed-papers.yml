@@ -1,0 +1,75 @@
+name: Build reviewed VLLM papers
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - data/reviewed/*.json
+      - .github/workflows/reviewed-papers.yml
+  pull_request:
+    paths:
+      - data/reviewed/*.json
+      - .github/workflows/reviewed-papers.yml
+      - scripts/paper_candidates.py
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: |
+          python3 scripts/paper_candidates.py build
+          python3 scripts/check_catalog.py
+          python3 scripts/export_html.py "$RUNNER_TEMP/library.html"
+          node --check data/daily.js
+          node --check assets/app.js
+
+  publish:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && github.repository == 'JackYFL/awesome-VLLMs'
+    runs-on: ubuntu-latest
+    concurrency: reviewed-papers
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: main
+      - name: Build only the reviewed files on main
+        run: |
+          python3 scripts/paper_candidates.py build
+          python3 scripts/check_catalog.py
+          node --check data/daily.js
+          if ! git diff --quiet -- data/daily.js README.md; then
+            git add -- data/daily.js README.md
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+              commit -m 'Publish reviewed VLLM papers' -- data/daily.js README.md
+            git push origin HEAD:main
+          fi
+      - name: Verify reviewed papers on GitHub Pages
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          site=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)
+          url="${site%/}/data/daily.js"
+          for attempt in {0..30}; do
+            if curl -fsS --max-time 12 "$url?check=$GITHUB_RUN_ID-$attempt" -o "$RUNNER_TEMP/live.js" &&
+               cmp -s data/daily.js "$RUNNER_TEMP/live.js"; then
+              echo "Verified $url" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            if [[ "$attempt" == 0 ]]; then
+              gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+            fi
+            sleep 10
+          done
+          echo "::error::The published collection differs from the approved snapshot."
+          exit 1
