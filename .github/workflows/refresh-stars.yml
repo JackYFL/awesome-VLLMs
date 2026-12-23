@@ -1,0 +1,93 @@
+name: Refresh GitHub stars
+
+on:
+  schedule:
+    - cron: '17 9 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/refresh-stars.yml
+      - scripts/update_stars.py
+  pull_request:
+    paths:
+      - .github/workflows/refresh-stars.yml
+      - scripts/update_stars.py
+      - scripts/test_update_stars.py
+
+permissions:
+  contents: read
+
+jobs:
+  preview:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s scripts -p 'test_update_stars.py'
+      - name: Verify a live refresh without pushing or deploying
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/update_stars.py --force
+          python3 scripts/check_catalog.py
+
+  refresh:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    concurrency: daily-star-cache
+    permissions:
+      contents: write
+      pages: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          ref: main
+      - name: Refresh and validate the snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 scripts/update_stars.py --force
+          python3 scripts/check_catalog.py
+
+      - name: Commit only the star cache
+        run: |
+          if git diff --quiet -- data/stars.js; then
+            echo "The snapshot is already current."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- data/stars.js
+          git commit -m "Refresh GitHub stars for $(date -u +%F)" -- data/stars.js
+          git push origin HEAD:main
+
+      # A push made with GITHUB_TOKEN does not trigger branch-based Pages builds.
+      - name: Publish and verify the live cache
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          site=$(gh api "repos/$GITHUB_REPOSITORY/pages" --jq .html_url)
+          url="${site%/}/data/stars.js"
+          current() {
+            curl -fsS --max-time 15 "$url?check=$GITHUB_RUN_ID-$1" -o "$RUNNER_TEMP/live-stars.js" &&
+              cmp -s data/stars.js "$RUNNER_TEMP/live-stars.js"
+          }
+          if current 0; then
+            echo "The live cache matches this snapshot."
+            exit 0
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+          for i in {1..30}; do
+            sleep 10
+            if current "$i"; then
+              echo "Verified $url" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done
+          echo "::error::The published star cache has not caught up with main."
+          exit 1
