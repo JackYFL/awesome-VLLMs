@@ -38,6 +38,40 @@ class CandidateTests(unittest.TestCase):
         self.assertEqual(set(record["objective"]), {pc.INTERACT, pc.UNDERSTAND})
         self.assertEqual(record["task"], ["Manipulation", "Video understanding"])
 
+    def test_3d_generation(self):
+        for title in ("LLM-Powered Mesh Code Generation from Point Clouds",
+                      "A Vision-Language Model for 3D Scene Synthesis",
+                      "Text-to-CAD Generation with Large Language Models",
+                      "Editing 3D Graphics with Vision-Language Models",
+                      "A 3D Layout Agent for 3D Scene Generation"):
+            with self.subTest(title=title):
+                record = select(paper(title, abstract="We use an LLM to plan the object."))[0][0]
+                self.assertIn("3D generation & editing", record["task"])
+                self.assertIn(pc.GENERATE, record["objective"])
+        self.assertFalse(select(paper("Mesh Generation", abstract="A diffusion model for 3D assets.")))
+        self.assertFalse(select(paper("3D Scene Generation", abstract="An LLM plans the room.", RELEVANCE=6)))
+        labels, _ = pc.classify("3D Scene Understanding with VLMs", "We locate objects in point clouds.")
+        self.assertNotIn(pc.GENERATE, labels["objective"])
+        labels, _ = pc.classify("VLMs for Text-to-3D Retrieval", "We generate 3D bounding boxes.")
+        self.assertNotIn(pc.GENERATE, labels["objective"])
+        labels, _ = pc.classify("Benchmarking 3D Mesh Editing with Coding Agents", "We use images and text.")
+        self.assertEqual(set(labels["topic"]), {"3D shapes & meshes", "3D editing", "3D evaluation"})
+
+    def test_new_manual_batch_preserves_earlier_digests(self):
+        with TemporaryDirectory() as tmp, patch.object(pc, "ROOT", Path(tmp)), \
+             patch.object(pc, "load", return_value=[dict(id="a", title="First"), dict(
+                 id="b", title="Curated", batch=3, task=["Video understanding"],
+                 objective=[pc.UNDERSTAND], type=["Study"])]):
+            folder = Path(tmp) / "data" / "reviewed"
+            folder.mkdir(parents=True)
+            for i in (1, 2):
+                aid = f"2612.0000{i}"
+                entry = dict(id=aid, title=f"Digest {i}", authors=["A. Author"], date="2026-12-01",
+                             url=f"https://arxiv.org/abs/{aid}", task=["Video understanding"],
+                             objective=[pc.UNDERSTAND], type=["Study"], digest=SHA)
+                (folder / f"{i}.json").write_text(json.dumps([entry]))
+            self.assertEqual([p["batch"] for p in pc.approved()], [2, 4])
+
     def test_deduplication(self):
         known = [dict(id="ref-90", title="Other", url=f"https://arxiv.org/pdf/{ID}v2")]
         self.assertFalse(select(paper(), known))
