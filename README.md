@@ -76,6 +76,7 @@ Download or clone the repository and open [index.html](index.html) in your brows
 <summary>Search filters, annotation guide, and coverage</summary>
 
 - **Taxonomy** groups tasks by objective. Choose a task or topic to start browsing.
+- **Filters** keeps objective, task, research topic, entry type and year at the top. Search inside a long list or use **Show all** to find more options. **More filters** includes domain, resources and the remaining survey dimensions.
 - Choose **Visual generation** and then **3D generation & editing** to see six topic filters. Selecting multiple topics shows papers matching any of them. Combine a topic with **Entry type** to narrow the results to models, systems or benchmarks.
 - **New additions** shows works added since the original directory. **Latest update only** selects the most recent batch, which can include older papers. Open a title for its source and any reading notes. The second batch includes 57 works on topics such as vision-language-action models, reasoning, and interactive evaluation.
 - **Multi-objective** shows works that cover at least two objectives. To find a particular combination, select the objectives and check **Match all selected objectives**.

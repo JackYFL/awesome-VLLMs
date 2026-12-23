@@ -60,18 +60,30 @@ aside{padding:0 20px 6px;border:1px solid var(--line);border-radius:14px;backgro
     box-shadow:0 4px 16px #213d7208;
   }
   .aside-heading{box-shadow:0 1px var(--line)}
-  #facets details:first-child{border-top:0}
+  #facets>details:first-child{border-top:0}
 }
 h2{font-size:18px;gap:9px;letter-spacing:-.4px;font-weight:650}
 h2 .icon{color:#3c4d66;width:19px;height:19px}
 .reset{font-size:14px;color:var(--brand);font-weight:520}
-#filters details{border-top:1px solid var(--line);padding:0 0 0}
+#filters details{border-top:1px solid var(--line)}
 summary{list-style:none;display:flex;align-items:center;gap:6px;font-size:14px;font-weight:630;min-height:53px;letter-spacing:-.1px}
 summary::-webkit-details-marker{display:none}
 summary svg{margin-left:auto;color:#65748b;width:16px!important;transition:transform .15s}
 summary span{color:var(--brand);font-size:13px}
 details[open]>summary svg{transform:rotate(180deg)}
 .choices{display:grid;gap:10px;padding-bottom:19px}
+#facets summary{min-height:49px}
+#facets summary:hover,#more-filters>summary,#more-filters>summary svg{color:var(--brand)}
+#facets summary span:not(:empty){border-radius:6px;background:var(--blue-bg);font-size:12px;line-height:20px;padding:0 6px}
+#more-filters details summary{font-weight:550;color:#43546d;min-height:44px}
+[data-axis=year] .choices{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px}
+.find-option{display:flex;align-items:center;gap:7px;padding:0 9px;border:1px solid #dbe2ed;border-radius:7px;margin-bottom:3px;color:var(--muted)}
+.find-option:focus-within{border-color:var(--brand);box-shadow:0 0 0 2px var(--blue-bg)}
+.find-option .icon{width:15px;height:15px}
+.find-option input{outline:none;width:100%;min-width:0;height:34px;color:var(--ink);font-size:13px}
+.expand-options{justify-self:start;font-size:13px;font-weight:550;padding:3px 0;color:var(--brand)}
+.expand-options:hover{text-decoration:underline}
+.no-options{color:var(--muted);font-size:13px}
 .check{display:flex;align-items:center;gap:9px;color:#394960;font-size:14px;line-height:1.4;cursor:pointer;min-height:22px;letter-spacing:-.12px}
 .check small{margin-left:auto;color:#77849a;font-size:12.5px;font-variant-numeric:tabular-nums}
 .check:has(:disabled){opacity:.48;cursor:default}
@@ -204,8 +216,11 @@ dialog .tags+.fine{margin-top:24px}
   .filter-open{font-size:14px;padding:0 12px;gap:6px}.filter-open span:empty{display:none}
   #filters{position:fixed;top:0;left:0;bottom:0;width:min(345px,88vw);z-index:9;border-radius:0;overflow:auto;overscroll-behavior:contain;padding:0 22px 12px;display:none}
   .filtering #filters,.filtering #scrim{display:block!important}.filtering #scrim{position:fixed;inset:0;z-index:8;background:#13254266}
+  #facets{min-height:calc(100% - 108px)}
   .aside-heading .reset{margin-left:auto;margin-right:10px}.apply{width:100%;position:sticky;bottom:5px;box-shadow:0 0 0 10px #fff}
   .check{min-height:28px;font-size:15px;gap:10px}
+  .find-option input{height:40px;font-size:16px}
+  .expand-options{font-size:14px;min-height:34px}
   .header-in{gap:20px;justify-content:space-between}.external{margin-left:0}nav{gap:18px}nav .icon{display:none}
   .hero-in{padding:30px 0}h1{font-size:4.25vw}h1 span{margin:10px 0 21px}#mesh{width:45%;mask-image:linear-gradient(90deg,transparent,#000 54%)}
   #stats>span+span:before{margin:0 6px 0 11px}#stats{font-size:13px}.search kbd{display:none}

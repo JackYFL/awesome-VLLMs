@@ -37,6 +37,9 @@ const styles = ['understand','generate','interact'];
 const symbols = ['eye','spark','pointer'];
 const labels = {objective:'Task objective',task:'Task',topic:'Research topic',domain:'Domain',type:'Entry type',year:'Year',composition:'Composition',inputs:'Input',outputs:'Output',role:'Workflow role',protocol:'Interaction protocol',evidence:'Evidence regime',resource:'Resources'};
 const keys=Object.keys(labels);
+const primaryFilters=['objective','task','topic','type','year'];
+const moreFilters=keys.filter(k=>!primaryFilters.includes(k));
+const previewLimit=6;
 const task3D='3D generation & editing';
 const generationTasks=['Image generation','Editing, synthesis & stories',task3D,'Video generation & editing'];
 const topics3D=['3D shapes & meshes','3D scenes & layouts','Parametric CAD','3D editing','Simulation-ready 3D','3D evaluation'];
@@ -156,27 +159,67 @@ function filterButton(k,v,cls='pill'){
   const i=objectives.indexOf(v);
   return `<button class="${cls} ${styles[i]||''}" data-key="${k}" data-value="${esc(v)}" title="Filter by ${esc(v)}">${i<0?'':icon(symbols[i])}${esc(v)}</button>`;
 }
-function setupFilters(){
-  $('#facets').innerHTML=keys.map(k=>{
-    const list=facets[k].map((v,n)=>{
-      const s=objectives.indexOf(v);
-      return `<label class="check ${styles[s]||''}"><input type="checkbox" data-key="${k}" value="${esc(v)}">${s>=0?icon(symbols[s]):''}<span>${esc(v)}</span><small id="num-${k}-${n}"></small></label>`;
-    }).join('');
-    return `<details data-axis="${k}" ${['objective','type','year'].includes(k)||filters[k]?'open':''}><summary>${labels[k]}<span></span>${icon('down')}</summary><div class="choices">${list}${k==='objective'?'<label class="check match" hidden><input id="match" type="checkbox"><span>Match all selected objectives</span></label>':''}</div></details>`;
+function filterGroup(k){
+  const title=k==='objective'?'Objective':labels[k];
+  const list=facets[k].map(v=>{
+    const s=objectives.indexOf(v);
+    return `<label class="check ${styles[s]||''}"><input type="checkbox" data-key="${k}" value="${esc(v)}">${s>=0?icon(symbols[s]):''}<span>${esc(v)}</span><small></small></label>`;
   }).join('');
+  const long=facets[k].length>10;
+  const find=long?`<label class="find-option">${icon('search')}<input type="search" autocomplete="off" aria-label="Find a filter in ${title}" placeholder="Find an option…"></label>`:'';
+  const expand=long?`<button class="expand-options" aria-expanded="false" aria-controls="choices-${k}"></button><small class="no-options" role="status" hidden></small>`:'';
+  const match=k==='objective'?'<label class="check match" hidden><input id="match" type="checkbox"><span>Match all selected objectives</span></label>':'';
+  return `<details data-axis="${k}" ${k==='objective'?'open':''}>
+    <summary>${title}<span></span>${icon('down')}</summary>
+    <div class="choices" id="choices-${k}">${find}${list}${match}${expand}</div>
+  </details>`;
+}
+function setupFilters(){
+  $('#facets').innerHTML=primaryFilters.map(filterGroup).join('')+
+    `<details id="more-filters"><summary>More filters<span></span>${icon('down')}</summary>${moreFilters.map(filterGroup).join('')}</details>`;
+}
+// Searching a long list only narrows its options, never the paper results.
+function showOptions(group){
+  const field=group.querySelector('input[type=search]');
+  if(!field)return;
+  const term=normalize(field.value);
+  const expand=group.querySelector('.expand-options');
+  const expanded=expand.getAttribute('aria-expanded')==='true';
+  let matches=0,extra=0;
+  for(const box of group.querySelectorAll('input[data-key]')){
+    const match=!box.disabled&&normalize(box.value).includes(term);
+    if(match)matches++;
+    const overflow=match&&!term&&!box.checked&&matches>previewLimit;
+    if(overflow)extra++;
+    box.parentElement.hidden=!match||(!expanded&&overflow);
+  }
+  expand.hidden=!extra;
+  expand.textContent=expanded?'Show fewer':`Show all ${matches}`;
+  const empty=group.querySelector('.no-options');
+  empty.textContent=term?'No matching options':'No available options';
+  empty.hidden=matches>0;
+}
+function resetOptions(group){
+  const field=group.querySelector('input[type=search]');
+  if(!field)return;
+  field.value='';
+  group.querySelector('.expand-options').setAttribute('aria-expanded','false');
+  showOptions(group);
 }
 function updateFacets(counts){
   $('#match').parentElement.hidden=!(filters.objective?.length>1);
   $('#match').checked=requireAll;
+  $('#more-filters > summary span').textContent=moreFilters.reduce((n,k)=>n+(filters[k]?.length||0),0)||'';
   for(const k of keys){
     const el=$('[data-axis="'+k+'"]');
     el.querySelector('summary span').textContent=filters[k]?.length||'';
-    el.querySelectorAll('input[data-key]').forEach((box,n)=>{
+    el.querySelectorAll('input[data-key]').forEach(box=>{
       const count=counts[k][box.value]||0;
       box.checked=selected(k,box.value);
       box.disabled=!count&&!box.checked;
-      $('#num-'+k+'-'+n).textContent=count;
+      box.parentElement.querySelector('small').textContent=count;
     });
+    showOptions(el);
   }
 }
 function browsing3D(){
@@ -350,7 +393,14 @@ function exportCsv(){
   a.download=`awesome-vllms-${view}-${shown.length}.csv`;
   a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1000);
 }
-function reset(){requireAll=false;filters={};q=search.value='';page=1}
+function reset(){
+  requireAll=false;filters={};q=search.value='';page=1;
+  for(const group of $$('#facets details')){
+    group.open=group.dataset.axis==='objective';
+    if(group.dataset.axis)resetOptions(group);
+  }
+  $('#filters').scrollTop=0;
+}
 function goTop(){
   const lib=$('#library');
   if(lib.getBoundingClientRect().top<0)lib.scrollIntoView({block:'start'});
@@ -374,6 +424,21 @@ $('#filters').addEventListener('change',e=>{
   if(e.target.id==='match'){requireAll=e.target.checked;page=1;render();return}
   if(e.target.matches('input[data-key]'))toggleFilter(e.target.dataset.key,e.target.value);
 });
+$('#facets').addEventListener('input',e=>{
+  if(e.target.type==='search')showOptions(e.target.closest('[data-axis]'));
+});
+$('#facets').addEventListener('toggle',e=>{
+  if(e.target.dataset.axis&&!e.target.open)resetOptions(e.target);
+},true);
+$('#facets').addEventListener('click',e=>{
+  const button=e.target.closest('.expand-options');
+  if(!button)return;
+  const group=button.closest('[data-axis]');
+  const expanded=button.getAttribute('aria-expanded')==='true';
+  button.setAttribute('aria-expanded',String(!expanded));
+  showOptions(group);
+  if(expanded)group.querySelector('summary').scrollIntoView({block:'nearest'});
+});
 search.addEventListener('input',()=>{q=search.value;page=1;render()});
 $('#sort').onchange=e=>{sort=e.target.value;page=1;render()};
 latest.onchange=()=>{page=1;render()};
@@ -391,6 +456,7 @@ modal.addEventListener('close',()=>{
 });
 document.addEventListener('keydown',e=>{
   if(modal.open)return;
+  if(e.target.closest('.find-option')&&(e.key!=='Escape'||e.target.value))return;
   if(document.body.classList.contains('filtering')){if(e.key==='Escape')drawer(false);return}
   if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&document.activeElement!==search){
     e.preventDefault(); search.focus(); search.select();
@@ -433,7 +499,6 @@ document.addEventListener('click',async e=>{
       modal.close();
     }
     filters[x.key]=[x.value];
-    $('[data-axis="'+x.key+'"]').open=true;
     page=1;render();goTop();return;
   }
   if(x.remove){toggleFilter(x.remove,x.value);goTop();return}
