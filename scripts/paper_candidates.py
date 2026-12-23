@@ -28,6 +28,26 @@ MODEL = r"\b(?:(?:large )?vision (?:and )?language|visual (?:large )?language|(?
 GENERATION = r"\b(?:text (?:to |guided |conditioned )(?:image|video)|language guided (?:image|video) editing|(?:image|visual) (?:generation and understanding|understanding and generation))\b"
 AGENT = r"\b(?:multimodal|vision language|visual|gui|mobile|computer use) agents?\b"
 VISUAL = r"\b(?:images?|videos?|visual|vision|screenshots?|remote sensing)\b"
+# A language model can write geometry or executable programs without the
+# title using "vision-language". Require evidence of a generative 3D task too.
+LANGUAGE_3D = r"\b(?:llms?|large language models?|gpt 4v)\b"
+GENERATION_3D = (
+    r"\b(?:(?:text|image|point cloud) to (?:3d|cad)(?! (?:retrieval|matching|alignment|grounding))"
+    r"|3d (?:(?:object|shape|(?:indoor )?scene|asset|mesh|geometry|graphics|layout) )?(?:generation|synthesis|editing|creation|modeling)"
+    r"|(?:generat(?:e|es|ing)|synthesiz(?:e|es|ing)|edit(?:s|ing)?|modeling) "
+    r"(?:3d (?:objects?|shapes?|scenes?|assets?|mesh(?:es)?|geometry|graphics|layouts?)|meshes|articulated objects)"
+    r"|(?:mesh|cad)(?: code| program)? (?:generation|editing|reconstruction)"
+    r"|(?:generating|generate|reverse engineering) cad code"
+    r"|(?:optimization|generation|synthesis) of 3d layouts?"
+    r"|(?:point cloud|3d) (?:perception|understanding) generation and editing)\b"
+)
+TOPICS_3D = {
+    "3D shapes & meshes": r"\b(?:meshes|mesh|3d (?:objects?|shapes?|assets?))\b",
+    "3D scenes & layouts": r"\b(?:3d (?:indoor )?(?:scenes?|layouts?)|scene synthesis)\b",
+    "Parametric CAD": r"\b(?:cad|cadquery|computer aided design)\b",
+    "3D editing": r"\b(?:3d (?:\w+ )?editing|editing 3d|mesh edit\w*|geometry editing)\b",
+    "Simulation-ready 3D": r"\b(?:simulation ready|sim ready|articulated objects?)\b",
+}
 TASKS = [
     (INTERACT, "GUI agents", r"\b(gui agents?|mobile agents?|computer use agents?|web navigation|gui grounding)\b"),
     (INTERACT, "Driving planning", r"\b(autonomous driving|closed loop driving|driving polic\w*|driving agents?)\b"),
@@ -37,7 +57,7 @@ TASKS = [
     (GENERATE, "Video generation & editing", r"\b(text to video|video (?:generation|editing|synthesis)|generat\w+ videos?)\b"),
     (GENERATE, "Image generation", r"\b(text to image|image (?:synthesis|generation)|generat\w+ images?)\b"),
     (GENERATE, "Editing, synthesis & stories", r"\b(image editing|editing images|image manipulation)\b"),
-    (GENERATE, "3D generation & editing", r"\b(text to 3d|3d (?:generation|synthesis|editing))\b"),
+    (GENERATE, "3D generation & editing", GENERATION_3D),
     (UNDERSTAND, "Remote sensing", r"\b(remote sensing|satellite imag\w*)\b"),
     (UNDERSTAND, "Medical imaging", r"\b(radiology|medical imag\w*|chest x ray|pathology images?)\b"),
     (UNDERSTAND, "OCR & documents", r"\b(ocr|document understanding|text recognition|document parsing)\b"),
@@ -82,8 +102,11 @@ def identify(value):
 def classify(title, abstract):
     t, body = words(title), words(abstract)
     text = t + " " + body
-    direct = bool(re.search(MODEL, t) or re.search(GENERATION, t))
+    direct = bool(re.search(MODEL, t) or re.search(GENERATION, t)
+                  or (re.search(GENERATION_3D, t) and re.search(LANGUAGE_3D, t)))
     if not (direct or re.search(MODEL, body) or re.search(GENERATION, body)
+            or (re.search(GENERATION_3D, text) and (re.search(LANGUAGE_3D, text)
+                or (re.search(r"\bcoding agents?\b", text) and re.search(VISUAL, body))))
             or (re.search(AGENT, text) and re.search(VISUAL, body))):
         return None
     tasks, objectives = [], []
@@ -119,6 +142,10 @@ def classify(title, abstract):
         kind = "Model"
     labels = dict(objective=objectives, task=tasks, type=[kind])
     topics = [k for k, pattern in TOPICS.items() if re.search(pattern, text)]
+    if "3D generation & editing" in tasks:
+        topics.extend(k for k, pattern in TOPICS_3D.items() if re.search(pattern, text))
+        if kind == "Benchmark" and re.search(GENERATION_3D, t):
+            topics.append("3D evaluation")
     if topics:
         labels["topic"] = topics
     return labels, direct
@@ -286,13 +313,18 @@ def approved():
                for k in ("task", "objective", "topic", "type")}
     titles = {title_key(p["title"]) for p in catalog}
     ids = {p["id"] for p in catalog}
-    batch = max((p.get("batch", 1) for p in catalog), default=1)
+    # Manual selections and reviewed digests share a timeline. Skip reserved
+    # numbers so adding a new manual selection leaves earlier digests in place.
+    manual_batches = {p.get("batch", 1) for p in catalog}
+    batch = 0
     records = []
     for path in sorted((ROOT / "data" / "reviewed").glob("*.json")):
         entries = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(entries, list) or not entries:
             raise ValueError(f"{path.name} needs a nonempty array")
         batch += 1
+        while batch in manual_batches:
+            batch += 1
         for entry in entries:
             if not isinstance(entry, dict) or {"rows", "batch"} & entry.keys():
                 raise ValueError(f"{path.name}: invalid reviewed entry")

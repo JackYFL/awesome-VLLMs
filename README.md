@@ -11,7 +11,7 @@
 
 <p align="center">
   A companion to our <a href="https://arxiv.org/abs/2501.02765">survey</a> of general-purpose and specialized VLLMs.<br>
-  <strong>548 entries</strong> · <strong>32 tasks</strong> · <strong>418&nbsp;code&nbsp;links</strong>
+  <strong>570 entries</strong> · <strong>32 tasks</strong> · <strong>437&nbsp;code&nbsp;links</strong>
 </p>
 
 <p align="center">
@@ -28,6 +28,7 @@
 
 ## News
 
+`2026-12-23` &nbsp; Added 22 papers on [3D generation and editing](https://jackyfl.github.io/awesome-VLLMs/?task=3D%20generation%20%26%20editing). Explore [parametric CAD](https://jackyfl.github.io/awesome-VLLMs/?task=3D%20generation%20%26%20editing&topic=Parametric%20CAD), [simulation-ready assets](https://jackyfl.github.io/awesome-VLLMs/?task=3D%20generation%20%26%20editing&topic=Simulation-ready%203D) and [four benchmarks](https://jackyfl.github.io/awesome-VLLMs/?task=3D%20generation%20%26%20editing&type=Benchmark).<br>
 `2026-12-22` &nbsp; Launched the [interactive library](https://jackyfl.github.io/awesome-VLLMs/) with [89 additions](https://jackyfl.github.io/awesome-VLLMs/?view=added). [Latest batch](https://jackyfl.github.io/awesome-VLLMs/?view=added&latest=1)<br>
 `2026-02-23` &nbsp; Added three papers on VLLM interpretability. Thanks to [Ruoyu](https://github.com/RuoyuChen10)!<br>
 `2025-07-28` &nbsp; Added five papers on autonomous driving, visual generation, and video understanding.
@@ -75,6 +76,7 @@ Download or clone the repository and open [index.html](index.html) in your brows
 <summary>Search filters, annotation guide, and coverage</summary>
 
 - **Taxonomy** groups tasks by objective. Choose a task or topic to start browsing.
+- Choose **Visual generation** and then **3D generation & editing** to see six topic filters. Selecting multiple topics shows papers matching any of them. Combine a topic with **Entry type** to narrow the results to models, systems or benchmarks.
 - **New additions** shows works added since the original directory. **Latest update only** selects the most recent batch, which can include older papers. Open a title for its source and any reading notes. The second batch includes 57 works on topics such as vision-language-action models, reasoning, and interactive evaluation.
 - **Multi-objective** shows works that cover at least two objectives. To find a particular combination, select the objectives and check **Match all selected objectives**.
 - **Most stars** sorts by the GitHub star count of each linked repository. Entries sharing a repository have the same count. Open an entry to see the snapshot date. A blank count means the repository or its star count is unavailable.
@@ -150,7 +152,7 @@ Thanks to everyone who has added papers, corrected links, and improved the annot
 - Edit [data/catalog.js](data/catalog.js) for migrated records. The `rows` array points to line numbers in the unchanged archive.
 - Add records in [data/additions.js](data/additions.js) using the same JSON object format as neighboring entries. Keep the `window.ADDITIONS =` wrapper. Use an arXiv ID or a short stable lowercase ID, an HTTPS paper URL and a brief `note`. Leave unknown optional fields out. Use existing labels where possible.
 - For an existing paper, add tags to its entry. Keep alternate names in `aliases`. Search and filter counts include the original catalog, manual additions, and reviewed daily papers.
-- Give all papers in a new selection the same integer `batch`, one higher than the previous selection. Omitted values count as batch 1. The latest update filter selects the highest batch number, independent of publication date.
+- Give all papers in a new selection the same integer `batch`, one higher than the highest batch in both `data/additions.js` and `data/daily.js`. Omitted values count as batch 1. Reviewed digests skip numbers reserved for manual selections. The latest update filter selects the highest batch number, independent of publication date.
 - Run `python3 scripts/check_catalog.py` to check IDs, titles, links, dates, tags and archive coverage offline. This checks URL syntax and does not contact remote sites.
 - [Refresh GitHub stars](https://github.com/JackYFL/awesome-VLLMs/actions/workflows/refresh-stars.yml) runs daily at **09:17 UTC**. Maintainers can also select **Run workflow** on `main`. The job updates [the star cache](data/stars.js), keeps the previous count and date for unavailable repositories, and verifies the published file on GitHub Pages. If every request fails, the job stops without changing the cache.
 - For a local refresh, run `python3 scripts/update_stars.py`. Add `--force` to recheck entries already refreshed today. Rebuild any standalone HTML copies after updating.

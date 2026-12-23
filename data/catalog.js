@@ -5617,7 +5617,7 @@ window.CATALOG = [
   },
   {
     "id": "2310.12945",
-    "name": "3DGPT",
+    "name": "3D-GPT",
     "title": "3D-GPT: Procedural 3D Modeling with Large Language Models",
     "date": "2023-10-19",
     "venue": "arXiv",
@@ -5633,7 +5633,9 @@ window.CATALOG = [
     "outputs": ["3D"],
     "inputs": ["Text"],
     "composition": ["Modular"],
-    "type": ["System"]
+    "type": ["System"],
+    "topic": ["3D scenes & layouts"],
+    "note": "Agents turn a scene description into parameters for procedural modeling tools. The available procedures determine which details a later instruction can change."
   },
   {
     "id": "2312.09067",
@@ -5648,12 +5650,14 @@ window.CATALOG = [
     "rows": [619],
     "objective": ["Visual generation"],
     "task": ["3D generation & editing"],
-    "domain": ["Visual media"],
+    "domain": ["Visual media", "Embodied AI"],
     "role": ["Generation", "Planning"],
     "outputs": ["3D"],
     "inputs": ["Text"],
     "composition": ["Modular"],
-    "type": ["System"]
+    "type": ["System"],
+    "topic": ["3D scenes & layouts", "Simulation-ready 3D", "Spatial reasoning"],
+    "note": "An LLM selects objects and specifies spatial relations for a constraint solver. Navigation experiments test whether agents can use the generated indoor environments."
   },
   {
     "id": "2309.12276",
@@ -5672,25 +5676,31 @@ window.CATALOG = [
     "role": ["Generation"],
     "outputs": ["3D"],
     "inputs": ["Text"],
-    "type": ["System"]
+    "type": ["System"],
+    "composition": ["Modular"],
+    "topic": ["3D scenes & layouts", "3D editing"],
+    "note": "Text commands create and modify interactive Unity scenes at runtime. Scene memory and code debugging help the system build on objects already in the world."
   },
   {
     "id": "2312.02980",
     "name": "GPT4Point",
     "title": "GPT4Point: A Unified Framework for Point-Language Understanding and Generation",
     "date": "2023-12-05",
-    "venue": "arXiv",
+    "venue": "CVPR",
     "url": "https://arxiv.org/abs/2312.02980",
     "authors": ["Zhangyang Qi", "Ye Fang", "Zeyi Sun", "Xiaoyang Wu", "Tong Wu", "Jiaqi Wang", "Dahua Lin", "Hengshuang Zhao"],
     "code": "https://github.com/Pointcept/GPT4Point",
     "project": "https://gpt4point.github.io",
     "rows": [621],
-    "objective": ["Visual generation"],
+    "objective": ["Visual understanding", "Visual generation"],
     "task": ["3D generation & editing"],
     "domain": ["Visual media"],
-    "role": ["Generation"],
-    "outputs": ["3D"],
-    "type": ["Model"]
+    "role": ["Generation", "Perception"],
+    "outputs": ["3D", "Text"],
+    "type": ["Model"],
+    "inputs": ["3D", "Text"],
+    "topic": ["3D shapes & meshes", "Unified models"],
+    "note": "Point features and language support captioning and question answering as well as controllable generation. A coarse point cloud can guide the shape and color of a new object."
   },
   {
     "id": "2311.17618",
@@ -5703,19 +5713,23 @@ window.CATALOG = [
     "code": "https://github.com/OpenShapeLab/ShapeGPT",
     "project": "https://shapegpt.github.io",
     "rows": [622],
-    "objective": ["Visual generation"],
+    "objective": ["Visual understanding", "Visual generation"],
     "task": ["3D generation & editing"],
     "domain": ["Visual media"],
-    "role": ["Generation"],
-    "outputs": ["3D"],
-    "type": ["Model"]
+    "role": ["Generation", "Perception"],
+    "outputs": ["3D", "Text"],
+    "type": ["Model"],
+    "inputs": ["Text", "3D"],
+    "composition": ["Direct"],
+    "topic": ["3D shapes & meshes", "3D editing", "Unified models"],
+    "note": "A learned vocabulary turns continuous shapes into sequences that a language model can read and write. The same representation supports captioning, completion and editing."
   },
   {
     "id": "2311.15475",
     "name": "MeshGPT",
     "title": "MeshGPT: Generating Triangle Meshes with Decoder-Only Transformers",
     "date": "2023-11-27",
-    "venue": "arXiv",
+    "venue": "CVPR",
     "url": "https://arxiv.org/abs/2311.15475",
     "authors": ["Yawar Siddiqui", "Antonio Alliegro", "Alexey Artemov", "Tatiana Tommasi", "Daniele Sirigatti", "Vladislav Rosov", "Angela Dai", "Matthias Nießner"],
     "code": "https://github.com/audi/MeshGPT",
@@ -5726,15 +5740,16 @@ window.CATALOG = [
     "domain": ["Visual media"],
     "role": ["Generation"],
     "outputs": ["3D"],
-    "inputs": ["Text"],
-    "type": ["Model"]
+    "type": ["Model"],
+    "topic": ["3D shapes & meshes"],
+    "note": "This precursor learns a vocabulary of local mesh geometry and samples triangles autoregressively. It provides a geometry-only baseline for later language-conditioned mesh generators."
   },
   {
     "id": "2305.15808",
     "name": "LI3D",
     "title": "Towards Language-guided Interactive 3D Generation: LLMs as Layout Interpreter with Generative Feedback",
     "date": "2023-05-25",
-    "venue": "NeurIPS",
+    "venue": "arXiv",
     "url": "https://arxiv.org/abs/2305.15808",
     "authors": ["Yiqi Lin", "Hao Wu", "Ruichen Wang", "Haonan Lu", "Xiaodong Lin", "Hui Xiong", "Lin Wang"],
     "rows": [624],
@@ -5744,7 +5759,11 @@ window.CATALOG = [
     "role": ["Generation"],
     "outputs": ["3D"],
     "inputs": ["Text"],
-    "type": ["Model"]
+    "type": ["System"],
+    "composition": ["Modular"],
+    "protocol": ["Outcome feedback"],
+    "topic": ["3D scenes & layouts", "3D editing", "Multi-turn editing"],
+    "note": "An LLM interprets instructions as changes to 3D bounding boxes. Visual feedback from LLaVA helps refine a scene over multiple rounds of edits."
   },
   {
     "id": "2403.13248",

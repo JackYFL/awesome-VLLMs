@@ -37,6 +37,9 @@ const styles = ['understand','generate','interact'];
 const symbols = ['eye','spark','pointer'];
 const labels = {objective:'Task objective',task:'Task',topic:'Research topic',domain:'Domain',type:'Entry type',year:'Year',composition:'Composition',inputs:'Input',outputs:'Output',role:'Workflow role',protocol:'Interaction protocol',evidence:'Evidence regime',resource:'Resources'};
 const keys=Object.keys(labels);
+const task3D='3D generation & editing';
+const generationTasks=['Image generation','Editing, synthesis & stories',task3D,'Video generation & editing'];
+const topics3D=['3D shapes & meshes','3D scenes & layouts','Parametric CAD','3D editing','Simulation-ready 3D','3D evaluation'];
 // Normalize subdirectory links to the parent repository. Stars are repo-wide.
 function githubKey(url) {
   const match = url?.match(/^https:\/\/github\.com\/([a-z0-9_.-]+\/[a-z0-9_.-]+)(?:[/?#]|$)/i);
@@ -176,13 +179,30 @@ function updateFacets(counts){
     });
   }
 }
+function browsing3D(){
+  return filters.task?.length===1&&selected('task',task3D);
+}
+function showRefinements(counts){
+  const bar=$('#refine');
+  const three=browsing3D();
+  const generation=!filters.task&&filters.objective?.length===1&&selected('objective','Visual generation');
+  const search3D=!filters.task&&['3d','3dgeneration','3dediting'].includes(normalize(q));
+  const axis=three?'topic':'task';
+  const options=three?topics3D:search3D?[task3D]:generation?generationTasks:[];
+  const buttons=options.filter(v=>counts[axis][v]||selected(axis,v)).map(v=>
+    `<button data-refine="${axis}" data-value="${esc(v)}" aria-pressed="${selected(axis,v)}">${esc(v)} <span>${counts[axis][v]||0}</span></button>`);
+  bar.hidden=!buttons.length;
+  bar.setAttribute('aria-label',three?'3D research topics':'Generation tasks');
+  bar.innerHTML=buttons.join('');
+}
 function bookmark(d){
   const isSaved=saved.has(d.id);
   return `<button class="icon-only save" data-save="${d.id}" aria-pressed="${isSaved}" title="${isSaved?'Remove from saved':'Save entry'}" aria-label="${isSaved?'Unsave':'Save'} ${esc(describe(d))}">${icon('bookmark')}</button>`;
 }
 function card(d){
   const extra=[];
-  for (const k of ['task','topic','domain']) for(const v of d[k]||[]){
+  const axes=browsing3D()?['topic','task','domain']:['task','topic','domain'];
+  for (const k of axes) for(const v of d[k]||[]){
     if(!extra.some(p=>p[1]===v))extra.push([k,v]);
   }
   const objs=d.objective||[];
@@ -250,6 +270,7 @@ function render(){
   $$('[data-mode]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===layout));
   $('#pages').innerHTML=max>1?pagination(max,start,total):'';
   updateFacets(counts);
+  showRefinements(counts);
   saveState();
 }
 function pagination(max,start,total){
@@ -295,7 +316,7 @@ function taxonomy(){
     ['General images',['General ability','Grounding (REC)','Segmentation (RES)','OCR & documents','Retrieval','Interface understanding']],
     ['Specialized domains',['Remote sensing','Medical imaging','Affective behavior','Science & math','Financial analysis','Face perception','Anomaly detection']],
     ['Video',['Video understanding','Video conversation','Egocentric understanding','Temporal grounding']],
-    ['Images, 3D and video',['Image generation','Editing, synthesis & stories','3D generation & editing','Video generation & editing']],
+    ['Images, 3D and video',generationTasks],
     ['Autonomous driving',['Driving perception','Tracking & prediction','Driving planning']],
     ['Embodied AI',['Embodied perception','Manipulation','Navigation','Embodied planning','Game agents']],
     ['Automated tool management',['Control interface','Adaptation & feedback','GUI agents']]
@@ -398,6 +419,12 @@ document.addEventListener('click',async e=>{
     if(modal.open)b.outerHTML=bookmark(byId.get(id));
     render();
     if(!modal.open)document.querySelector('[data-save="'+id+'"]')?.focus({preventScroll:true});
+    return;
+  }
+  if(x.refine){
+    toggleFilter(x.refine,x.value);
+    const choices=$$('#refine button');
+    (choices.find(el=>el.dataset.value===x.value)||choices[0]||search).focus({preventScroll:true});
     return;
   }
   if(x.key){
