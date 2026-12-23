@@ -1,5 +1,33 @@
 window.DAILY = [
   {
+    "id": "2612.29446",
+    "name": "",
+    "title": "What to Trust, What to Learn: A Grounded Learning Curriculum for Self-Evolving Large Multimodal Models",
+    "venue": "arXiv",
+    "url": "https://arxiv.org/abs/2612.29446",
+    "authors": [
+      "Ritesh Thawkar",
+      "Sara Ghaboura",
+      "Omkar Thawakar",
+      "Salman Khan",
+      "Fahad Shahbaz Khan",
+      "Jorma Laaksonen",
+      "Rao Muhammad Anwer"
+    ],
+    "objective": [
+      "Visual understanding"
+    ],
+    "task": [
+      "General ability"
+    ],
+    "type": [
+      "Study"
+    ],
+    "digest": "d508773e687bc4ed0583f42b08ce4f3f755407fe",
+    "date": "2026-12-17",
+    "batch": 3
+  },
+  {
     "id": "2612.32926",
     "name": "GeoSkill",
     "title": "GeoSkill: Benchmarking and Evolving Domain Skills for Remote-Sensing Multimodal Agents",
@@ -36,7 +64,7 @@ window.DAILY = [
       "Remote sensing"
     ],
     "note": "GeoSkillBench tests whether a multimodal agent can find the right geospatial procedure and carry it through on a high-resolution image. Its evaluation separates consulting a guide from executing it correctly.",
-    "batch": 3
+    "batch": 4
   },
   {
     "id": "2612.29963",
@@ -70,7 +98,7 @@ window.DAILY = [
       "Embodied AI"
     ],
     "note": "This study examines whether an embodied agent can recognize safety risks that emerge only when several individually benign visual cues are interpreted together.",
-    "batch": 3
+    "batch": 4
   },
   {
     "id": "2612.30158",
@@ -108,7 +136,7 @@ window.DAILY = [
       "Driving"
     ],
     "note": "A multimodal teacher generates demonstrations for difficult driving scenarios in simulation. The authors test whether a smaller vision-language-action policy can learn from those demonstrations and drive without the teacher.",
-    "batch": 3
+    "batch": 4
   },
   {
     "id": "2612.33738",
@@ -167,7 +195,7 @@ window.DAILY = [
     "digest": "33e52f932417901349de4c5c5b4280dd033e4279",
     "date": "2026-12-20",
     "note": "SingVL studies how one model can combine specialist skills such as reading distorted text and reasoning over time while retaining its general capabilities.",
-    "batch": 3
+    "batch": 4
   },
   {
     "id": "2612.30194",
@@ -201,7 +229,7 @@ window.DAILY = [
       "Interpretability"
     ],
     "note": "TraceConf asks what visual evidence supports a model’s stated confidence. It links confidence estimates to the evidence that the model identifies for each answer.",
-    "batch": 3
+    "batch": 4
   },
   {
     "id": "2612.28565",
@@ -231,6 +259,6 @@ window.DAILY = [
       "Interpretability"
     ],
     "note": "SightLine changes information inside a model and checks whether the answer follows the change. This distinguishes information that a probe can recover from information the model actually uses.",
-    "batch": 3
+    "batch": 4
   }
 ];
