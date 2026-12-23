@@ -1,6 +1,8 @@
-"""Refresh a dated, offline GitHub stars snapshot using only public repo names."""
+"""Refresh a dated, offline GitHub stars snapshot using public repo names."""
+import argparse
 from datetime import datetime, timezone
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -24,16 +26,24 @@ def repository(entry):
 
 
 def request(path):
-    # Anonymous read-only requests. Follow redirects for renamed repositories.
+    # Use the job token on Actions. Local runs can still use the anonymous API.
     cmd = ["curl", "-q", "-sSL", "--proto", "=https", "--max-time", "25",
            "--retry", "1", "-H", "Accept: application/vnd.github+json",
            "-H", "User-Agent: awesome-vllms-library", API + path]
+    token = os.environ.get("GH_TOKEN")
+    auth = None
+    if token:
+        # Keep the token out of command lines and curl error messages.
+        cmd[2:2] = ["--header", "@-"]
+        auth = f"Authorization: Bearer {token}\n".encode()
     try:
-        result = json.loads(subprocess.check_output(cmd))
+        result = json.loads(subprocess.check_output(cmd, input=auth))
     except (subprocess.CalledProcessError, ValueError) as exc:
         print("Request failed", exc, flush=True)
         return {}
-    if isinstance(result, dict) and "message" in result:
+    if not isinstance(result, dict):
+        return {}
+    if "message" in result:
         message = result["message"]
         if "rate limit" in message.lower() or "abuse" in message.lower():
             raise RuntimeError(message)
@@ -47,19 +57,25 @@ def write_cache(cache):
     tmp.replace(OUTPUT)
 
 
-def main():
+def main(force=False):
     keys = {repository(d) for d in load("catalog") + load("additions")} - {None}
     keys.add("jackyfl/awesome-vllms")
     cache = load("stars") if OUTPUT.exists() else {}
     cache = {k: v for k, v in cache.items() if k in keys}
-    pending = sorted(k for k in keys if cache.get(k, {}).get("date") != TODAY)
+    pending = sorted(k for k in keys if force or cache.get(k, {}).get("date") != TODAY)
+    refreshed = set()
 
     def record(k, repo):
-        if k not in keys or not isinstance(repo.get("stargazers_count"), int):
+        stars = repo.get("stargazers_count")
+        name = repo.get("full_name", "")
+        if not isinstance(name, str) or not re.fullmatch(r"[\w.-]+/[\w.-]+", name, re.ASCII):
             return
-        cache[k] = dict(stars=repo["stargazers_count"], date=TODAY, repo=repo["full_name"])
+        if repo.get("private") or type(stars) is not int or stars < 0:
+            return
+        cache[k] = dict(stars=stars, date=TODAY, repo=name)
+        refreshed.add(k)
 
-    # Qualifiers limit each search to the listed repositories. Collect only exact matches.
+    # Search in batches first. Only use results for exact repository names.
     size = 40
     for i in range(0, len(pending), size):
         batch = pending[i:i + size]
@@ -73,31 +89,35 @@ def main():
             k = item["full_name"].lower()
             if k in batch:
                 record(k, item)
-        write_cache(cache)
-        print(f"Checked {i + len(batch)}/{len(pending)} names. {len(cache)} cached.", flush=True)
+        print(f"Checked {i + len(batch)}/{len(pending)} names. {len(refreshed)} refreshed.", flush=True)
         if i + size < len(pending):
             time.sleep(2)
 
-    # Search can omit renamed, archived or unindexed projects. Retain older counts
-    # and their original dates if a refresh fails. A missing count is never zero.
-    missing = [k for k in pending if cache.get(k, {}).get("date") != TODAY]
-    for k in missing:
+    # Search can miss renamed or unindexed repositories. An older snapshot, even
+    # one from earlier today, is not evidence of a successful response this run.
+    for k in sorted(set(pending) - refreshed):
         try:
             result = request("/repos/" + quote(k, safe="/"))
         except RuntimeError as exc:
             print(exc, flush=True)
             break
-        if "stargazers_count" in result:
-            record(k, result)
-            write_cache(cache)
-        else:
-            print(k, result.get("message", "unavailable"), flush=True)
+        record(k, result)
         time.sleep(0.5)
-    print(f"{len(cache)}/{len(keys)} repositories with data, "
-          f"{sum(x['date'] == TODAY for x in cache.values())} updated today.")
-    if keys - cache.keys():
-        print("Unavailable:", ", ".join(sorted(keys - cache.keys())))
+
+    failed = set(pending) - refreshed
+    summary = f"{len(refreshed)}/{len(pending)} refreshed, {len(cache)}/{len(keys)} cached."
+    print(summary)
+    if os.environ.get("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+            print(summary, file=f)
+    if failed:
+        print("Refresh failed, previous data retained where available:", ", ".join(sorted(failed)))
+    if pending and not refreshed:
+        raise SystemExit("No successful GitHub responses. Leaving the snapshot unchanged.")
+    write_cache(cache)
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--force", action="store_true", help="Refresh even entries already checked today")
+    main(force=parser.parse_args().force)

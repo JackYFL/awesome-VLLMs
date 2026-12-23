@@ -140,7 +140,8 @@ Thanks to everyone who has added papers, corrected links, and improved the annot
 - For an existing paper, add tags to its entry. Keep alternate names in `aliases`. Search, filter counts and collection counts derive from the two data files.
 - Give all papers in a new selection the same integer `batch`, one higher than the previous selection. Omitted values count as batch 1. The latest update filter selects the highest batch number, independent of publication date.
 - Run `python3 scripts/check_catalog.py` to check IDs, titles, links, dates, tags and archive coverage offline. This checks URL syntax and does not contact remote sites.
-- Run `python3 scripts/update_stars.py` to refresh [the offline star counts](data/stars.js) using the public GitHub API and curl. It retains the previous value and date for any repository it cannot refresh. Rebuild the standalone HTML after updating.
+- [Refresh GitHub stars](https://github.com/JackYFL/awesome-VLLMs/actions/workflows/refresh-stars.yml) runs daily at **09:17 UTC**. Maintainers can also select **Run workflow** on `main`. The job updates [the star cache](data/stars.js), keeps the previous count and date for unavailable repositories, and verifies the published file on GitHub Pages. If every request fails, the job stops without changing the cache.
+- For a local refresh, run `python3 scripts/update_stars.py`. Add `--force` to recheck entries already refreshed today. Rebuild any standalone HTML copies after updating.
 - Run `python3 scripts/export_html.py` to produce a standalone HTML copy in the parent folder. An optional file path selects a different destination.
 
 To preview the site on a local server, run `python3 -m http.server 8765 --bind 127.0.0.1` from the repository root and open [the library](http://127.0.0.1:8765/).
