@@ -11,7 +11,7 @@
 
 <p align="center">
   A companion to our <a href="https://arxiv.org/abs/2501.02765">survey</a> of general-purpose and specialized VLLMs.<br>
-  <strong>570 entries</strong> · <strong>32 tasks</strong> · <strong>437&nbsp;code&nbsp;links</strong>
+  <strong>571 entries</strong> · <strong>32 tasks</strong> · <strong>437&nbsp;code&nbsp;links</strong>
 </p>
 
 <p align="center">

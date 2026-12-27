@@ -260,5 +260,54 @@ window.DAILY = [
     ],
     "note": "SightLine changes information inside a model and checks whether the answer follows the change. This distinguishes information that a probe can recover from information the model actually uses.",
     "batch": 4
+  },
+  {
+    "id": "2612.40796",
+    "name": "",
+    "title": "ORIGIN-0: Embracing Action-Centric Physical AI Pretraining",
+    "venue": "arXiv",
+    "url": "https://arxiv.org/abs/2612.40796",
+    "authors": [
+      "Zikang Zhou",
+      "Chantong Wang",
+      "Hongxin Chen",
+      "Liang Zhong",
+      "Yangxin Wu",
+      "Yiming Wan",
+      "Bin Zhang",
+      "Ruixiang Sun",
+      "Yi Sun",
+      "Kai Liang",
+      "Ruoyu Chen",
+      "Hua Hu",
+      "Xingtai Gui",
+      "Chuangrong Chen",
+      "Jianming Li",
+      "Hao Sun",
+      "Haokun Wang",
+      "Linjunhao Xiao",
+      "Lu Zhang",
+      "Wei Zhang",
+      "Zhaoyuan Zou",
+      "Zichao Guo",
+      "Peiliang Li",
+      "Xiaozhi Chen"
+    ],
+    "objective": [
+      "Interaction & tool use"
+    ],
+    "task": [
+      "Driving planning"
+    ],
+    "type": [
+      "System"
+    ],
+    "topic": [
+      "Vision-language-action",
+      "World models"
+    ],
+    "digest": "fe0a04d7a025d1e1d8cfdf304c3590c73f26e5cb",
+    "date": "2026-12-24",
+    "batch": 6
   }
 ];
